@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal — Arunachalam J Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       LOGIN VIEW
+       ========================================================= -->
+  <section class="login-screen" id="loginView">
+    <div class="login-card">
+      <div class="login-error" id="loginError" role="alert"></div>
+
+      <button type="button" class="btn btn-google btn-full" id="googleSignInBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.3-1.5 3.9-5.4 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.5 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.9 9.1-9.3 0-.6-.1-1.1-.2-1.6H12z"/>
+          <path fill="#34A853" d="M3.6 7.3l3.2 2.4C7.7 7.6 9.7 6 12 6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.5 14.6 2.5 12 2.5 8.2 2.5 5 4.7 3.6 7.3z"/>
+          <path fill="#FBBC05" d="M12 21.5c2.5 0 4.7-.8 6.3-2.3l-3-2.5c-.8.6-1.9 1-3.3 1-2.5 0-4.7-1.7-5.5-4l-3.2 2.5C4.8 19.3 8.1 21.5 12 21.5z"/>
+          <path fill="#4285F4" d="M21.1 12.2c0-.6-.1-1.1-.2-1.6H12v3.9h5.4c-.3 1.3-1 2.4-2.1 3.2l3 2.5c1.8-1.6 2.8-4.1 2.8-8z"/>
+        </svg>
+        <span>Sign in with Google</span>
+      </button>
+
+      <div id="googleGisMount" class="google-gis-mount"></div>
+
+      <div class="google-fallback is-hidden" id="googleFallbackBox">
+        <div class="field-group">
+          <label for="googleVerifyEmail">Email</label>
+          <input type="email" id="googleVerifyEmail" autocomplete="email" placeholder="" />
+        </div>
+        <div class="field-group">
+          <label for="googleVerifyPassword">Password</label>
+          <input type="password" id="googleVerifyPassword" autocomplete="current-password" placeholder="" />
+        </div>
+        <button type="button" class="btn btn-secondary btn-full btn-sm" id="googleVerifySubmitBtn">Authorize &amp; Sign In</button>
+      </div>
+
+      <div class="login-footer">
+        <a href="http://localhost:8080/" class="back-link">← Back to Portfolio</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ADMIN DASHBOARD
+       ========================================================= -->
+  <div class="admin-shell is-hidden" id="adminDashboard">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <span class="topbar-title">PORTFOLIO ADMIN</span>
+        <span class="topbar-sub">ARUNACHALAM J</span>
+      </div>
+      <div class="topbar-actions">
+        <a href="http://localhost:8080/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View Live Site ↗</a>
+        <button type="button" class="btn btn-secondary btn-sm" id="resetDefaultsBtn">Reset Defaults</button>
+        <button type="button" class="btn btn-primary btn-sm" id="logoutBtn">Logout</button>
+      </div>
+    </header>
+
+    <div class="admin-layout">
+      <aside class="admin-sidebar" aria-label="Admin sections">
+        <button type="button" class="tab-btn active" data-tab="hero">01 / Profile &amp; Hero</button>
+        <button type="button" class="tab-btn" data-tab="about">02 / About Me</button>
+        <button type="button" class="tab-btn" data-tab="skills">03 / Skills</button>
+        <button type="button" class="tab-btn" data-tab="projects">04 / Projects</button>
+        <button type="button" class="tab-btn" data-tab="experience">05 / Education &amp; Exp</button>
+        <button type="button" class="tab-btn" data-tab="certifications">06 / Certifications</button>
+        <button type="button" class="tab-btn" data-tab="contact">07 / Contact Links</button>
+        <button type="button" class="tab-btn" data-tab="messages">
+          <span>08 / Messages</span>
+          <span class="msg-badge is-hidden" id="unreadBadge">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="security">09 / Security</button>
+      </aside>
+
+      <main class="admin-main">
+        <!-- Toast Banner -->
+        <div class="toast" id="adminToast" role="status" aria-live="polite"></div>
+
+        <!-- TAB 1: HERO / PROFILE -->
+        <section class="tab-panel active" id="tab-hero">
+          <div class="panel-head">
+            <div>
+              <h2>Profile &amp; Hero Section</h2>
+              <p>Edit your name, role, department, institution, introduction, and profile photo.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="saveHeroBtn">Save Changes</button>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="heroName">Name</label>
+              <input type="text" id="heroName" />
+            </div>
+            <div class="field-group">
+              <label for="heroInitial">Initial</label>
+              <input type="text" id="heroInitial" maxlength="4" />
+            </div>
+            <div class="field-group">
+              <label for="heroRole">Role</label>
+              <input type="text" id="heroRole" />
+            </div>
+            <div class="field-group">
+              <label for="heroDept">Department / Sub-role</label>
+              <input type="text" id="heroDept" />
+            </div>
+            <div class="field-group">
+              <label for="heroFocus">Focus</label>
+              <input type="text" id="heroFocus" />
+            </div>
+            <div class="field-group">
+              <label for="heroInstitution">Institution</label>
+              <input type="text" id="heroInstitution" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="heroTagline">Tagline</label>
+            <input type="text" id="heroTagline" />
+          </div>
+
+          <div class="field-group">
+            <label for="heroIntro">Short Introduction</label>
+            <textarea id="heroIntro" rows="4"></textarea>
+          </div>
+
+          <div class="upload-box">
+            <div class="upload-preview">
+              <img id="heroPhotoPreview" src="assets/profile-cutout.png" alt="Profile preview" />
+            </div>
+            <div class="upload-controls">
+              <label for="heroPhotoInput" class="btn btn-secondary btn-sm">Upload New Profile Photo</label>
+              <input type="file" id="heroPhotoInput" accept="image/*" hidden />
+              <button type="button" class="btn btn-secondary btn-sm" id="resetHeroPhotoBtn">Use Default Cutout</button>
+              <p class="help-text">PNG with transparent background works best.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: ABOUT ME -->
+        <section class="tab-panel" id="tab-about">
+          <div class="panel-head">
+            <div>
+              <h2>About Me Section</h2>
+              <p>Add, edit, or remove information boxes and titles.</p>
+            </div>
+            <div class="panel-head-actions">
+              <button type="button" class="btn btn-secondary" id="addAboutBtn">+ Add Info Box</button>
+              <button type="button" class="btn btn-primary" id="saveAboutBtn">Save Changes</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="aboutSectionTitle">Section Title</label>
+            <input type="text" id="aboutSectionTitle" />
+          </div>
+
+          <div class="cards-stack" id="aboutItemsList"></div>
+        </section>
+
+        <!-- TAB 3: SKILLS -->
+        <section class="tab-panel" id="tab-skills">
+          <div class="panel-head">
+            <div>
+              <h2>Skills &amp; Technologies</h2>
+              <p>Add, edit, or remove skill categories and individual skills.</p>
+            </div>
+            <div class="panel-head-actions">
+              <button type="button" class="btn btn-secondary" id="addSkillCatBtn">+ Add Category</button>
+              <button type="button" class="btn btn-primary" id="saveSkillsBtn">Save Changes</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="skillsSectionTitle">Section Title</label>
+            <input type="text" id="skillsSectionTitle" />
+          </div>
+
+          <div class="cards-stack" id="skillsList"></div>
+        </section>
+
+        <!-- TAB 4: PROJECTS -->
+        <section class="tab-panel" id="tab-projects">
+          <div class="panel-head">
+            <div>
+              <h2>Featured Projects</h2>
+              <p>Upload project screenshots, descriptions, tech tags, GitHub &amp; live links.</p>
+            </div>
+            <div class="panel-head-actions">
+              <button type="button" class="btn btn-secondary" id="addProjectBtn">+ Add Project</button>
+              <button type="button" class="btn btn-primary" id="saveProjectsBtn">Save Changes</button>
+            </div>
+          </div>
+
+          <div class="cards-stack" id="projectsList"></div>
+        </section>
+
+        <!-- TAB 5: EDUCATION & EXPERIENCE -->
+        <section class="tab-panel" id="tab-experience">
+          <div class="panel-head">
+            <div>
+              <h2>Education &amp; Experience</h2>
+              <p>Add, edit, or remove timeline boxes and titles.</p>
+            </div>
+            <div class="panel-head-actions">
+              <button type="button" class="btn btn-secondary" id="addExpBtn">+ Add Box</button>
+              <button type="button" class="btn btn-primary" id="saveExpBtn">Save Changes</button>
+            </div>
+          </div>
+
+          <div class="cards-stack" id="experienceList"></div>
+        </section>
+
+        <!-- TAB 6: CERTIFICATIONS & ACHIEVEMENTS -->
+        <section class="tab-panel" id="tab-certifications">
+          <div class="panel-head">
+            <div>
+              <h2>Certifications &amp; Achievements Bookshelf</h2>
+              <p>Upload certificates, write descriptions, and choose Black or White book color.</p>
+            </div>
+            <div class="panel-head-actions">
+              <button type="button" class="btn btn-secondary" id="addCertBtn">+ Add Book</button>
+              <button type="button" class="btn btn-primary" id="saveCertsBtn">Save Changes</button>
+            </div>
+          </div>
+
+          <div class="cards-stack" id="certsList"></div>
+        </section>
+
+        <!-- TAB 7: CONTACT LINKS & STATEMENT -->
+        <section class="tab-panel" id="tab-contact">
+          <div class="panel-head">
+            <div>
+              <h2>Contact Section</h2>
+              <p>Edit your contact title, statement, and social profile URLs.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="saveContactBtn">Save Changes</button>
+          </div>
+
+          <div class="field-group">
+            <label for="contactTitle">Contact Title</label>
+            <input type="text" id="contactTitle" />
+          </div>
+
+          <div class="field-group">
+            <label for="contactStatement">Contact Statement</label>
+            <textarea id="contactStatement" rows="4"></textarea>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="contactEmail">Email Address</label>
+              <input type="email" id="contactEmail" />
+            </div>
+            <div class="field-group">
+              <label for="contactLinkedin">LinkedIn URL</label>
+              <input type="url" id="contactLinkedin" />
+            </div>
+            <div class="field-group">
+              <label for="contactGithub">GitHub URL</label>
+              <input type="url" id="contactGithub" />
+            </div>
+            <div class="field-group">
+              <label for="contactLeetcode">LeetCode URL</label>
+              <input type="url" id="contactLeetcode" />
+            </div>
+            <div class="field-group">
+              <label for="contactInstagram">Instagram URL</label>
+              <input type="url" id="contactInstagram" />
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 8: MESSAGES INBOX -->
+        <section class="tab-panel" id="tab-messages">
+          <div class="panel-head">
+            <div>
+              <h2>Contact Form Messages</h2>
+              <p>Messages submitted by visitors on your portfolio contact form.</p>
+            </div>
+          </div>
+
+          <div class="cards-stack" id="messagesList"></div>
+        </section>
+
+        <!-- TAB 9: SECURITY -->
+        <section class="tab-panel" id="tab-security">
+          <div class="panel-head">
+            <div>
+              <h2>Google Authorization Settings</h2>
+              <p>Only the authorized Google email below can sign in to this Admin Portal.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="saveGoogleAuthBtn">Save Google Settings</button>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="googleAllowedEmail">Allowed Google Email</label>
+              <input type="email" id="googleAllowedEmail" placeholder="" />
+            </div>
+            <div class="field-group">
+              <label for="adminAuthPassword">Authorization Password</label>
+              <input type="password" id="adminAuthPassword" placeholder="Leave blank to keep current" />
+            </div>
+            <div class="field-group">
+              <label for="googleClientId">Google OAuth Client ID (Optional)</label>
+              <input type="text" id="googleClientId" placeholder="xxxx.apps.googleusercontent.com" />
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="portfolio-data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
